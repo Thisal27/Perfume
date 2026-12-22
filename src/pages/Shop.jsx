@@ -117,6 +117,8 @@ export default function Shop() {
       genders={GENDERS}
       selectedGenders={selectedGenders}
       onToggleGender={(g) => toggle('gender', g)}
+      onAllGenders={() => update((next) => next.delete('gender'))}
+      allCount={searched.length}
       genderCounts={countBy(searched, 'gender')}
       brands={BRANDS}
       categories={CATEGORIES}
