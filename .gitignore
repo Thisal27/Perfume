@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Secrets — database credentials live in server/.env
+.env
+*.env
+!*.env.example
+
+# Stray empty repo created by GitHub Desktop
+Prefume/

@@ -1,0 +1,29 @@
+{
+  "name": "aurum-decants",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm:server\" \"vite\"",
+    "dev:web": "vite",
+    "server": "node --env-file=server/.env --watch-path=server server/index.js",
+    "seed": "node --env-file=server/.env server/seed.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "make-admin": "node --env-file=server/.env server/make-admin.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^8.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5"
+  }
+}
