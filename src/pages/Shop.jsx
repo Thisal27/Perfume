@@ -117,6 +117,8 @@ export default function Shop() {
       genders={GENDERS}
       selectedGenders={selectedGenders}
       onToggleGender={(g) => toggle('gender', g)}
+      onAllGenders={() => update((next) => next.delete('gender'))}
+      allCount={searched.length}
       genderCounts={countBy(searched, 'gender')}
       brands={BRANDS}
       categories={CATEGORIES}
@@ -139,7 +141,8 @@ export default function Shop() {
         subtitle="Authentic decants of the world's most loved fragrances. Choose a 5ml or 10ml decant, or the full 100ml bottle."
       />
 
-      <section className="container-luxe py-16 sm:py-20">
+      {/* Full width so search + filters sit at the left edge, lined up with the header logo (owner's choice). */}
+      <section className="w-full px-4 py-16 min-[360px]:px-5 sm:px-6 sm:py-20 xl:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="md:max-w-md md:flex-1">
             <SearchBar value={query} onChange={setQueryState} />
@@ -199,7 +202,7 @@ export default function Shop() {
             </div>
 
             {results.length > 0 ? (
-              <ProductGrid products={results} columns="xl:grid-cols-3" />
+              <ProductGrid products={results} columns="xl:grid-cols-3 2xl:grid-cols-4" />
             ) : (
               <div className="flex flex-col items-center rounded-2xl border border-line px-6 py-24 text-center">
                 <p className="font-serif text-3xl text-ivory">No fragrances found</p>

@@ -23,7 +23,7 @@ If the API can't connect: Atlas → Network Access must allow the current IP.
 ## Pages / tabs
 
 Header menu (`NAV_LINKS` in `src/components/layout/Navbar.jsx`): **Home · Shop Decants ▾ (Men / Women / Unisex / All → `/shop?gender=`) · Best Sellers · About & Contact**. Discovery Sets page was removed (owner request).
-Header icons: search box (live suggestions), "Admin" pill (admins only), account, wishlist (heart), bag (count), "Sri Lanka (LKR)" label.
+Header icons: search box (live suggestions), "Admin" pill (admins only), account, wishlist (heart), bag (count).
 
 | Route | Page file | What it is |
 |---|---|---|
@@ -42,7 +42,7 @@ Header icons: search box (live suggestions), "Admin" pill (admins only), account
 | `/admin/customers` | `pages/admin/AdminCustomers.jsx` | Accounts with order count and total spent |
 | `*` | `pages/NotFound.jsx` | 404 |
 
-Footer "Explore" links mirror these pages.
+Footer "Explore" links (owner's choice): Home, Shop All, Best Sellers, About Us, My Account only.
 
 ## Where things live
 

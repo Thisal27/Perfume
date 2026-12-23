@@ -48,12 +48,7 @@ export default function Footer() {
             <li><Link to="/" className={linkCls}>Home</Link></li>
             <li><Link to="/shop" className={linkCls}>Shop All</Link></li>
             <li><Link to="/best-sellers" className={linkCls}>Best Sellers</Link></li>
-            <li><Link to="/shop?gender=Men" className={linkCls}>Men</Link></li>
-            <li><Link to="/shop?gender=Women" className={linkCls}>Women</Link></li>
-            <li><Link to="/shop?gender=Unisex" className={linkCls}>Unisex</Link></li>
-            <li><Link to="/wishlist" className={linkCls}>Wishlist</Link></li>
             <li><Link to="/about" className={linkCls}>About Us</Link></li>
-            <li><Link to="/cart" className={linkCls}>Shopping Bag</Link></li>
             <li><Link to="/account" className={linkCls}>My Account</Link></li>
           </ul>
         </div>

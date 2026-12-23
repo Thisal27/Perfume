@@ -1,0 +1,69 @@
+{
+  "skills": {
+    "design-taste-frontend": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "885144af31d84c86a175239f5afed5a1873440fb5238efd2c8ea100b48f9d445",
+      "installMode": "copy",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "taste-copywriting": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "a28154560b68fb4e0c659df38eee0569394133d0bb15ab16b6d527a295ed11b0",
+      "installMode": "copy",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "transitions-dev": {
+      "commit": "8c8f245403616eea5196c07d62f91f67522d5efd",
+      "computedHash": "e305ce269cd8463d75195dcb15cb5c82258f6d462284213fd1a213532b24eb2d",
+      "installMode": "copy",
+      "skillPath": "skills/transitions-dev/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-ds": {
+      "commit": "8c8f245403616eea5196c07d62f91f67522d5efd",
+      "computedHash": "3601981155492f62eb9fe9aa56a5591b8c18bba02850ab2f209683dfb1bf8d80",
+      "installMode": "copy",
+      "skillPath": "skills/transitions-ds/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-polish": {
+      "commit": "8c8f245403616eea5196c07d62f91f67522d5efd",
+      "computedHash": "37a0842bfb0d9778b9a01fdd83947749476a9549addc60b31c9b8bfe2b2d9aae",
+      "installMode": "copy",
+      "skillPath": "skills/transitions-polish/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-ui-generation": {
+      "commit": "8c8f245403616eea5196c07d62f91f67522d5efd",
+      "computedHash": "b289c2f1738174065bfd09118c5dfd4b82c0e6f6d948787c2e1576bf4a0a92fd",
+      "installMode": "copy",
+      "skillPath": "skills/transitions-ui-generation/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "ux-designer": {
+      "commit": "342ccb82d01fed36905f8083e97d1f690188acdc",
+      "computedHash": "745b34d4e53e020a32ea12e20dfbe382481763fdaf4c528601a0f9ccba2a0001",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "szilu/ux-designer-skill",
+      "sourceType": "github"
+    },
+    "web-artifacts-builder": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "7a081b86fd5068d3ca2c4d9c059956634feff65ccbf1c39c3d34a6e5d0971139",
+      "installMode": "copy",
+      "skillPath": "skills/web-artifacts-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

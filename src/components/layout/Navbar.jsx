@@ -6,7 +6,6 @@ import { BagIcon, ChevronDownIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, U
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { useWishlist } from '../../context/WishlistContext';
-import { siteConfig } from '../../data/siteConfig';
 
 export const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -128,7 +127,7 @@ export default function Navbar() {
           scrolled || open ? 'border-line/80 bg-ink/95 backdrop-blur-md' : 'border-gold/15 bg-ink/80 backdrop-blur-sm'
         }`}
       >
-        <nav className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-4 min-[360px]:px-5 sm:gap-6 sm:px-8 xl:px-12 xl:py-5" aria-label="Main">
+        <nav className="flex w-full items-center justify-between gap-3 px-4 py-4 min-[360px]:px-5 sm:gap-6 sm:px-6 xl:px-8 xl:py-5" aria-label="Main">
           <Logo showHouse />
 
           <ul className="hidden items-center gap-7 xl:flex 2xl:gap-9">
@@ -179,14 +178,6 @@ export default function Navbar() {
               <BagIcon className="h-[22px] w-[22px]" />
               <CountBadge n={itemCount} />
             </Link>
-            <span
-              className={`hidden rounded-lg border border-ivory/15 px-4 py-2.5 text-sm whitespace-nowrap text-ivory/85 ${
-                user?.role === 'admin' ? '2xl:inline' : 'min-[1400px]:inline'
-              }`}
-              title="Prices are shown in Sri Lankan rupees"
-            >
-              Sri Lanka ({siteConfig.currency})
-            </span>
             <button
               type="button"
               className={`${iconCls} xl:hidden`}
@@ -261,7 +252,6 @@ export default function Navbar() {
             <Link to="/cart" className="eyebrow">
               Shopping bag ({itemCount})
             </Link>
-            <span className="text-[11px] tracking-[0.3em] text-mist uppercase">Sri Lanka ({siteConfig.currency})</span>
           </li>
         </ul>
       </div>
