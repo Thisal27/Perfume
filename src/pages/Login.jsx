@@ -11,7 +11,7 @@ import usePageTitle from '../utils/usePageTitle';
 
 export default function Login() {
   usePageTitle('Sign In');
-  const { login, isAuthenticated, user } = useAuth();
+  const { login, isAuthenticated, user, sessionExpired } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [values, setValues] = useState({ email: '', password: '' });
@@ -53,6 +53,9 @@ export default function Login() {
   return (
     <AuthLayout eyebrow="Welcome back" title="Sign In" subtitle="Sign in to see your details and check out faster.">
       <form onSubmit={onSubmit} noValidate className="space-y-6">
+        {sessionExpired && !formError && (
+          <FormAlert tone="info">You were signed out after 20 minutes without activity. Please sign in again.</FormAlert>
+        )}
         <FormAlert>{formError}</FormAlert>
         <FormField label="Email" type="email" autoComplete="email" value={values.email} onChange={set('email')} error={errors.email} />
         <FormField

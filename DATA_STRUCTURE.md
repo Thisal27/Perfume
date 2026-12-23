@@ -7,7 +7,7 @@ Only the API server (`server/`) talks to MongoDB. The website calls `/api/...`.
 aurum
 ├── products   ← the catalogue (copied from src/data/products.js by `npm run seed`)
 ├── users      ← customer accounts
-├── sessions   ← sign-in tokens (expire automatically after 30 days)
+├── sessions   ← sign-in tokens (end after 20 minutes without activity)
 ├── orders     ← orders placed from the bag (sent via WhatsApp)
 └── images     ← product photos uploaded in the admin dashboard
 ```
@@ -52,7 +52,7 @@ aurum
 |---|---|---|
 | `tokenHash` | string, **unique** | SHA-256 of the token; the raw token is only held by the browser |
 | `userId` | ObjectId → `users._id` | |
-| `createdAt`, `expiresAt` | Date | TTL index on `expiresAt` deletes expired sessions |
+| `createdAt`, `expiresAt` | Date | `expiresAt` = last request + 20 min (sliding); TTL index deletes expired sessions |
 
 ## orders
 
