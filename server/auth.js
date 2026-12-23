@@ -4,7 +4,13 @@ import { promisify } from 'node:util';
 import { col } from './db.js';
 
 const scrypt = promisify(scryptCb);
-const SESSION_DAYS = 30;
+// A sign-in ends after 20 minutes with no requests from the browser. Every
+// request restarts the clock (sliding expiry), so active visitors stay signed in.
+// Keep in step with SESSION_IDLE_MINUTES in src/context/AuthContext.jsx.
+export const SESSION_IDLE_MINUTES = 20;
+const IDLE_MS = SESSION_IDLE_MINUTES * 60_000;
+// Don't write to the database on every request: extend at most once a minute.
+const EXTEND_AFTER_MS = 60_000;
 
 export async function hashPassword(password) {
   const salt = randomBytes(16).toString('hex');
@@ -29,7 +35,7 @@ export async function createSession(userId) {
     tokenHash: sha256(token),
     userId,
     createdAt: new Date(),
-    expiresAt: new Date(Date.now() + SESSION_DAYS * 864e5),
+    expiresAt: new Date(Date.now() + IDLE_MS),
   });
   return token;
 }
@@ -48,8 +54,18 @@ export async function deleteUserSessions(userId, exceptToken) {
 export async function userFromRequest(req) {
   const token = req.get('authorization')?.replace(/^Bearer\s+/i, '');
   if (!token) return null;
-  const session = await col.sessions().findOne({ tokenHash: sha256(token), expiresAt: { $gt: new Date() } });
+  const now = Date.now();
+  const session = await col.sessions().findOne({ tokenHash: sha256(token), expiresAt: { $gt: new Date(now) } });
   if (!session) return null;
+  const left = session.expiresAt.getTime() - now;
+  if (left > IDLE_MS + EXTEND_AFTER_MS) {
+    // Made under the old 30-day rule: its last use is unknown, so end it.
+    await col.sessions().deleteOne({ _id: session._id });
+    return null;
+  }
+  if (left < IDLE_MS - EXTEND_AFTER_MS) {
+    await col.sessions().updateOne({ _id: session._id }, { $set: { expiresAt: new Date(now + IDLE_MS) } });
+  }
   const user = await col.users().findOne({ _id: session.userId });
   if (!user) return null;
   req.token = token;

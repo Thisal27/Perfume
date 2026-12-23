@@ -87,6 +87,7 @@ img/home.jpeg         the home page design mockup from the owner
 - Prices: never trust the browser. The server recalculates order totals from `products`.
 - Don't add fake claims (reviews, ratings). `siteConfig.reviews.rating` stays `null` until the owner has real reviews.
 - WhatsApp number in `siteConfig.contact.whatsapp` is a **placeholder** (`94770000000`).
+- **Sign-in sessions end after 20 minutes without activity** (owner's choice). Server: `SESSION_IDLE_MINUTES` in server/auth.js (sliding expiry); browser: same constant in AuthContext.jsx (idle timer + keep-alive, then /login shows a notice). Change both together.
 - No payment gateway yet; checkout = order saved + WhatsApp message. Order `status` is changed in /admin/orders.
 - **Products are managed in the admin dashboard** (MongoDB is the source of truth). `products.js` is only the starter set / offline fallback. Never keep source images only in `dist/` (wiped on every build).
 - New product fields: add to `cleanProduct` in server/productSchema.js, the admin ProductForm and DATA_STRUCTURE.md.
