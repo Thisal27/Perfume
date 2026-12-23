@@ -127,7 +127,7 @@ export default function Navbar() {
           scrolled || open ? 'border-line/80 bg-ink/95 backdrop-blur-md' : 'border-gold/15 bg-ink/80 backdrop-blur-sm'
         }`}
       >
-        <nav className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-4 min-[360px]:px-5 sm:gap-6 sm:px-8 xl:px-12 xl:py-5" aria-label="Main">
+        <nav className="flex w-full items-center justify-between gap-3 px-4 py-4 min-[360px]:px-5 sm:gap-6 sm:px-6 xl:px-8 xl:py-5" aria-label="Main">
           <Logo showHouse />
 
           <ul className="hidden items-center gap-7 xl:flex 2xl:gap-9">

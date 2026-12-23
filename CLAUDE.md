@@ -42,7 +42,7 @@ Header icons: search box (live suggestions), "Admin" pill (admins only), account
 | `/admin/customers` | `pages/admin/AdminCustomers.jsx` | Accounts with order count and total spent |
 | `*` | `pages/NotFound.jsx` | 404 |
 
-Footer "Explore" links mirror these pages.
+Footer "Explore" links (owner's choice): Home, Shop All, Best Sellers, About Us, My Account only.
 
 ## Where things live
 
